@@ -1,60 +1,43 @@
-import { GoogleGenAI, Type } from "@google/genai";
+import { GoogleGenAI } from "@google/genai";
 
 const ai = new GoogleGenAI({ apiKey: process.env.GEMINI_API_KEY || '' });
 
-export const scanLawsFromImage = async (base64Image: string) => {
-  const model = "gemini-3-flash-preview";
-  
-  const prompt = `
-    Analise esta imagem de uma planilha ou lista de leis de um servidor de GTA RP.
-    Extraia as leis, crimes ou infrações encontradas.
-    Para cada item, identifique:
-    1. Nome do crime/lei
-    2. Valor da multa (se houver, apenas o número)
-    3. Descrição curta ou tempo de prisão
-    4. Categoria (ex: Trânsito, Crimes Graves, Crimes Leves)
-
-    Retorne os dados EXATAMENTE no formato JSON solicitado.
-  `;
-
-  const response = await ai.models.generateContent({
-    model,
-    contents: [
-      {
-        parts: [
-          { text: prompt },
-          {
-            inlineData: {
-              mimeType: "image/png",
-              data: base64Image.split(',')[1] || base64Image,
-            },
-          },
-        ],
-      },
-    ],
-    config: {
-      responseMimeType: "application/json",
-      responseSchema: {
-        type: Type.ARRAY,
-        items: {
-          type: Type.OBJECT,
-          properties: {
-            name: { type: Type.STRING },
-            price: { type: Type.NUMBER },
-            description: { type: Type.STRING },
-            category: { type: Type.STRING },
-          },
-          required: ["name", "price", "category"],
-        },
-      },
-    },
-  });
-
+export const getAISuggestions = async (prompt: string, context: string) => {
   try {
-    const text = response.text;
-    return JSON.parse(text);
-  } catch (e) {
-    console.error("Erro ao processar resposta do Gemini:", e);
-    throw new Error("Não foi possível processar a imagem. Certifique-se de que é uma planilha legível.");
+    const response = await ai.models.generateContent({
+      model: "gemini-3-flash-preview",
+      contents: `Context: ${context}\n\nUser Question: ${prompt}\n\nAs an RP Economy Expert, provide helpful suggestions for prices, times, or items based on the context above. Be concise and professional.`,
+    });
+
+    return response.text;
+  } catch (error) {
+    console.error("Gemini Error:", error);
+    return "Desculpe, tive um problema ao processar sua pergunta. Tente novamente.";
+  }
+};
+
+export const scanLawsFromImage = async (base64Image: string) => {
+  try {
+    const response = await ai.models.generateContent({
+      model: "gemini-3-flash-preview",
+      contents: [
+        {
+          inlineData: {
+            data: base64Image.split(',')[1],
+            mimeType: "image/png",
+          },
+        },
+        {
+          text: "Analise esta imagem que contém uma lista de leis/artigos de um servidor de RP. Extraia os dados no formato JSON: [{ name: string, price: number, jailTime: number, bailAmount: number, category: string }]. Se algum campo não estiver claro, use 0 para números e 'Geral' para categoria.",
+        },
+      ],
+    });
+
+    const text = response.text || '[]';
+    const jsonMatch = text.match(/\[.*\]/s);
+    return jsonMatch ? JSON.parse(jsonMatch[0]) : [];
+  } catch (error) {
+    console.error("Gemini Scan Error:", error);
+    throw new Error("Falha ao escanear imagem. Verifique se o formato está correto.");
   }
 };

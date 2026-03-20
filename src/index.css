@@ -1,1 +1,53 @@
 @import "tailwindcss";
+
+@theme {
+  --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
+  --color-brand-bg: #050505;
+  --color-brand-card: #0f0f0f;
+  --color-brand-accent: #7c3aed;
+  --color-brand-lime: #a3e635;
+  --color-brand-surface: #161616;
+}
+
+@layer base {
+  body {
+    @apply bg-brand-bg text-white antialiased selection:bg-brand-accent/30;
+  }
+}
+
+.bg-mesh {
+  background-image: 
+    radial-gradient(at 0% 0%, rgba(124, 58, 237, 0.15) 0px, transparent 50%),
+    radial-gradient(at 100% 0%, rgba(163, 230, 53, 0.05) 0px, transparent 50%),
+    radial-gradient(at 100% 100%, rgba(124, 58, 237, 0.1) 0px, transparent 50%),
+    radial-gradient(at 0% 100%, rgba(163, 230, 53, 0.05) 0px, transparent 50%);
+}
+
+.card-premium {
+  @apply bg-brand-card border border-white/5 rounded-[2.5rem] shadow-2xl transition-all duration-500 hover:border-brand-accent/30 hover:shadow-brand-accent/10;
+  background-image: linear-gradient(to bottom right, rgba(255,255,255,0.02), transparent);
+}
+
+.text-gradient {
+  @apply bg-clip-text text-transparent bg-gradient-to-r from-white via-white to-white/50;
+}
+
+.text-accent-gradient {
+  @apply bg-clip-text text-transparent bg-gradient-to-r from-brand-accent to-brand-lime;
+}
+
+.badge-lime {
+  @apply bg-brand-lime text-black text-[10px] font-black px-4 py-1.5 rounded-full uppercase tracking-tighter shadow-[0_0_15px_rgba(163,230,53,0.3)];
+}
+
+.btn-primary {
+  @apply bg-brand-accent text-white font-black py-4 rounded-2xl transition-all hover:brightness-110 active:scale-95 shadow-lg shadow-brand-accent/20 flex items-center justify-center gap-2;
+}
+
+.btn-lime {
+  @apply bg-brand-lime text-black font-black py-4 rounded-2xl transition-all hover:brightness-110 active:scale-95 shadow-lg shadow-brand-lime/20 flex items-center justify-center gap-2;
+}
+
+.glass-panel {
+  @apply bg-brand-card/60 backdrop-blur-2xl border border-white/5;
+}

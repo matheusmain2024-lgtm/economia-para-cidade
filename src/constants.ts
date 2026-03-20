@@ -18,27 +18,31 @@ import {
 import { EconomyData } from './types';
 
 export const MODULES = [
-  { id: 'itens', title: 'Itens', subtitle: 'Acessar modulo', icon: Package },
-  { id: 'facs-orgs', title: 'Facs/Orgs', subtitle: 'Acessar modulo', icon: Users },
-  { id: 'salarios', title: 'Salários Orgs', subtitle: 'Acessar modulo', icon: Banknote },
-  { id: 'empregos', title: 'Empregos Legais', subtitle: 'Acessar modulo', icon: Briefcase },
-  { id: 'cds', title: 'CDS de Fac/Org', subtitle: 'Acessar modulo', icon: MapPin },
-  { id: 'lojas', title: 'Lojas', subtitle: 'Acessar modulo', icon: Store },
-  { id: 'crafts', title: 'Crafts', subtitle: 'Acessar modulo', icon: Hammer },
-  { id: 'carros', title: 'Carros', subtitle: 'Acessar modulo', icon: Car },
-  { id: 'concessionarias', title: 'Concessionarias', subtitle: 'Acessar modulo', icon: Building2 },
-  { id: 'leis', title: 'Leis', subtitle: 'Acessar modulo', icon: Scale },
-  { id: 'loja-vip', title: 'Preço Loja VIP', subtitle: 'Acessar modulo', icon: Gem },
-  { id: 'roubos', title: 'Roubos/Acoes/Demais', subtitle: 'Acessar modulo', icon: Zap },
-  { id: 'recompensas', title: 'Recompensas de Acoes', subtitle: 'Acessar modulo', icon: Gift },
-  { id: 'multas', title: 'Multas e Penalidades', subtitle: 'Acessar modulo', icon: AlertCircle },
-  { id: 'mecanica', title: 'Valores Mecânica', subtitle: 'Acessar modulo', icon: Wrench },
+  { id: 'itens', title: 'TODOS OS ITENS', subtitle: '', icon: Package },
+  { id: 'empregos', title: 'EMPREGOS LEGAIS', subtitle: '', icon: Briefcase },
+  { id: 'leis', title: 'CONSTITUIÇÃO', subtitle: '', icon: Scale },
+  { id: 'concessionarias', title: 'CONCESSIONARIA', subtitle: '', icon: Building2 },
+  { id: 'salarios', title: 'SALARIOS', subtitle: '', icon: Banknote },
+  { id: 'loja-vip', title: 'VIPS', subtitle: '', icon: Gem },
+  { id: 'roubos', title: 'AÇÕES', subtitle: '', icon: Zap },
+  { id: 'lojas', title: 'LOJAS', subtitle: '', icon: Store },
+  { id: 'mecanica', title: 'MECANICA', subtitle: '', icon: Wrench },
 ];
 
 export const INITIAL_DATA: EconomyData = {
   cityName: 'Cidade RP',
   difficulty: 'medio',
   paydayInterval: '30 minutos',
+  pdfSettings: {
+    primaryColor: '#2563eb',
+    showHeader: true,
+    showTimestamp: true,
+    compactMode: false,
+    fontFamily: 'helvetica',
+    titleAlignment: 'center',
+    theme: 'modern',
+    showBorders: true
+  },
   modules: {
     salarios: [
       // ROTA
@@ -95,7 +99,7 @@ export const INITIAL_DATA: EconomyData = {
       { id: 'i10', name: 'HAMBURGUER', price: 25, category: 'Alimentos' },
       { id: 'i11', name: 'REFRIGERANTE', price: 15, category: 'Bebidas' },
     ],
-    carros: [
+    concessionarias: [
       { id: 'c1', name: 'SULTAN', price: 150000, category: 'Sedans' },
       { id: 'c2', name: 'ADDER', price: 2500000, category: 'Super' },
       { id: 'c3', name: 'T20', price: 3000000, category: 'Super' },
@@ -103,6 +107,30 @@ export const INITIAL_DATA: EconomyData = {
       { id: 'c5', name: 'PANTO', price: 25000, category: 'Compactos' },
       { id: 'c6', name: 'BATI 801', price: 80000, category: 'Motos' },
       { id: 'c7', name: 'SANCHEZ', price: 45000, category: 'Motos' },
+    ],
+    leis: [
+      { id: 'l1', name: 'HOMICÍDIO', price: 50000, category: 'Crimes Contra a Vida', jailTime: 120, bailAmount: 0 },
+      { id: 'l2', name: 'ROUBO', price: 15000, category: 'Crimes Contra o Patrimônio', jailTime: 45, bailAmount: 30000 },
+      { id: 'l3', name: 'TRÁFICO DE DROGAS', price: 25000, category: 'Crimes Contra a Saúde Pública', jailTime: 60, bailAmount: 0 },
+      { id: 'l4', name: 'DIREÇÃO PERIGOSA', price: 5000, category: 'Código de Trânsito', jailTime: 0, bailAmount: 10000 },
+      { id: 'l5', name: 'DESOBEDIÊNCIA', price: 10000, category: 'Crimes Contra a Administração', jailTime: 20, bailAmount: 15000 },
+    ],
+    'loja-vip': [
+      { id: 'v1', name: 'VIP BRONZE', price: 20, category: 'Planos' },
+      { id: 'v2', name: 'VIP PRATA', price: 40, category: 'Planos' },
+      { id: 'v3', name: 'VIP OURO', price: 60, category: 'Planos' },
+      { id: 'v4', name: 'VIP PLATINA', price: 100, category: 'Planos' },
+    ],
+    roubos: [
+      { id: 'r1', name: 'LOJA DE CONVENIÊNCIA', price: 5000, category: 'Pequenos Roubos' },
+      { id: 'r2', name: 'BANCO PEQUENO', price: 50000, category: 'Grandes Roubos' },
+      { id: 'r3', name: 'BANCO CENTRAL', price: 500000, category: 'Grandes Roubos' },
+      { id: 'r4', name: 'JOALHERIA', price: 150000, category: 'Grandes Roubos' },
+    ],
+    lojas: [
+      { id: 'lj1', name: 'GELO', price: 5, category: 'Loja de Conveniência' },
+      { id: 'lj2', name: 'CIGARRO', price: 15, category: 'Loja de Conveniência' },
+      { id: 'lj3', name: 'ISQUEIRO', price: 10, category: 'Loja de Conveniência' },
     ]
   }
 };
